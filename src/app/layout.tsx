@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Header, TopBar } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -39,6 +40,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <FloatingContact />
           <RevealObserver />
         </BookingProvider>
+
+        {/* Google Tag Manager / Google Analytics (container GTM-W5CVS3TF), on every page */}
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-W5CVS3TF" strategy="afterInteractive" />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
       </body>
     </html>
   );
